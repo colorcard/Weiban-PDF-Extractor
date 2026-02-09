@@ -1,0 +1,333 @@
+:root {
+    /* Base Variables (Default/Dark) */
+    --bg-color: #0d1117;
+    --dot-bg: #1f242d;
+    --card-bg: #161b22;
+    
+    --text-primary: #c9d1d9;
+    --text-muted: #8b949e;
+    --text-header: #f0f6fc;
+    
+    --accent-color: #58a6ff;
+    --accent-glow: rgba(88, 166, 255, 0.4);
+    --accent-bg-subtle: rgba(56, 139, 253, 0.1);
+    
+    --success-color: #3fb950;
+    --success-hover: #2ea043;
+    --success-bg-subtle: rgba(46, 160, 67, 0.1);
+    
+    --warning-color: #d29922;
+    --warning-bg-subtle: rgba(210, 153, 34, 0.1);
+    
+    --border-color: #30363d;
+    --input-bg: #0d1117;
+    --input-addon-bg: #21262d;
+    
+    --glitch-c1: #ff00ff;
+    --glitch-c2: #00ffff;
+    
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg-color: #f3f4f6;
+        --dot-bg: #e5e7eb;
+        --card-bg: #ffffff;
+        
+        --text-primary: #1f2328;
+        --text-muted: #656d76;
+        --text-header: #24292f;
+        
+        --accent-color: #0969da;
+        --accent-glow: rgba(9, 105, 218, 0.2);
+        --accent-bg-subtle: #ddf4ff;
+        
+        --success-color: #1a7f37;
+        --success-hover: #1f883d;
+        --success-bg-subtle: #dafbe1;
+        
+        --warning-color: #9a6700;
+        --warning-bg-subtle: #fff8c5;
+        
+        --border-color: #d0d7de;
+        --input-bg: #ffffff;
+        --input-addon-bg: #f6f8fa;
+
+        --glitch-c1: #cf222e;
+        --glitch-c2: #0969da;
+    }
+}
+
+body.geek-theme {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-image: radial-gradient(var(--dot-bg) 1px, transparent 1px);
+    background-size: 20px 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Console Window */
+.main-console {
+    max-width: 900px;
+    background: var(--card-bg);
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.console-header {
+    background: var(--input-addon-bg);
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+.console-header .dot {
+    height: 12px;
+    width: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    border: 1px solid rgba(0,0,0,0.1); 
+}
+.console-header .red { background-color: #ff5f56; }
+.console-header .yellow { background-color: #ffbd2e; }
+.console-header .green { background-color: #27c93f; }
+.console-header .title-text {
+    margin-left: 15px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-weight: 500;
+}
+
+.console-body {
+    padding: 40px;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-header);
+}
+
+.text-muted, .form-text, small, .small {
+    color: var(--text-muted) !important;
+}
+
+.text-mono {
+    font-family: var(--font-mono);
+}
+
+.text-accent {
+    color: var(--accent-color) !important;
+}
+.text-success {
+    color: var(--success-color) !important;
+}
+
+/* Inputs */
+.form-label {
+    color: var(--text-primary);
+}
+
+.form-control {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    padding: 10px 15px;
+}
+
+.form-control:focus {
+    background-color: var(--input-bg);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.geek-input-addon {
+    background-color: var(--input-addon-bg);
+    border: 1px solid var(--border-color);
+    border-right: none;
+    color: var(--success-color);
+    font-family: var(--font-mono);
+    font-weight: bold;
+}
+
+/* Fix rounded corners when using input-group */
+.input-group .geek-input-addon {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.input-group .form-control {
+    border-left: none; /* merge with addon */
+}
+
+/* Buttons */
+.btn-geek {
+    background-color: var(--accent-bg-subtle);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    font-family: var(--font-mono);
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-geek:hover {
+    background-color: var(--accent-color);
+    color: #fff; /* Always white on hover for contrast */
+    box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.btn-success-geek {
+    background-color: var(--success-bg-subtle);
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+    font-family: var(--font-mono);
+    font-weight: bold;
+}
+.btn-success-geek:hover {
+    background-color: var(--success-color);
+    color: #fff;
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.btn-warning-geek {
+    background-color: var(--warning-bg-subtle);
+    color: var(--warning-color);
+    border: 1px solid var(--warning-color);
+    font-family: var(--font-mono);
+    font-weight: bold;
+}
+.btn-warning-geek:hover {
+    background-color: var(--warning-color);
+    color: #fff;
+}
+
+.btn-outline-geek {
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+}
+.btn-outline-geek:hover {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Steps and Manual Mode */
+.step-box {
+    border: 1px dashed var(--border-color);
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 6px;
+    background: transparent;
+}
+
+.manual-mode {
+    display: none;
+    background: var(--warning-bg-subtle);
+    border: 1px solid var(--warning-color); /* strong border */
+    padding: 20px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+.manual-mode .text-warning-emphasis {
+    color: var(--warning-color) !important;
+}
+
+.geek-divider {
+    border-color: var(--border-color);
+    opacity: 0.5;
+    margin: 30px 0;
+}
+
+/* Preview */
+#preview-area {
+    display: none;
+    margin-top: 30px;
+    animation: fadeIn 0.5s ease;
+}
+
+.frame-wrapper {
+    padding: 4px;
+    background: linear-gradient(45deg, var(--border-color), transparent);
+    border-radius: 4px;
+}
+
+.pdf-frame {
+    width: 100%;
+    height: 800px;
+    border: none;
+    background-color: #fff; /* PDF viewer needs white usually, or distinct */
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glitch Effect Simple */
+.glitch-text {
+    position: relative;
+    color: var(--text-header);
+}
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+.glitch-text::before {
+    color: var(--glitch-c1);
+    z-index: -1;
+    animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+    color: var(--glitch-c2);
+    z-index: -2;
+    animation: glitch-anim-2 3.5s infinite linear alternate-reverse;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .glitch-text::before,
+    .glitch-text::after {
+        animation: none;
+        display: none;
+    }
+}
+
+@keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px,0); }
+    20% { clip-path: inset(60% 0 10% 0); transform: translate(2px,0); }
+    40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px,0); }
+    60% { clip-path: inset(80% 0 5% 0); transform: translate(2px,0); }
+    80% { clip-path: inset(10% 0 60% 0); transform: translate(-1px,0); }
+    100% { clip-path: inset(30% 0 30% 0); transform: translate(1px,0); }
+}
+@keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); transform: translate(2px,0); }
+    20% { clip-path: inset(30% 0 20% 0); transform: translate(-2px,0); }
+    40% { clip-path: inset(70% 0 10% 0); transform: translate(2px,0); }
+    60% { clip-path: inset(20% 0 50% 0); transform: translate(-2px,0); }
+    80% { clip-path: inset(50% 0 30% 0); transform: translate(1px,0); }
+    100% { clip-path: inset(5% 0 80% 0); transform: translate(-2px,0); }
+}
